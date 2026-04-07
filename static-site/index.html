@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PodCraft - Turn Any Text Into a Podcast in 60 Seconds</title>
+  <meta name="description" content="AI-powered podcast generator. Convert articles, blog posts, and documents into natural-sounding podcast conversations instantly.">
+  <meta property="og:title" content="PodCraft - AI Podcast Generator">
+  <meta property="og:description" content="Turn any text into a podcast in 60 seconds with AI.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-gray-950 text-white min-h-screen">
+
+  <!-- Nav -->
+  <nav class="border-b border-gray-800 px-6 py-4">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <a href="/" class="text-xl font-bold">🎙️ PodCraft</a>
+      <div class="flex items-center gap-4">
+        <a href="/pricing.html" class="text-gray-400 hover:text-white text-sm">Pricing</a>
+        <div id="auth-area">
+          <button onclick="loginWithGoogle()" class="bg-white text-gray-900 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-100">
+            Sign in with Google
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="max-w-4xl mx-auto px-6 pt-20 pb-16 text-center">
+    <h1 class="text-5xl font-bold mb-6 leading-tight">
+      Turn Any Text Into a<br>
+      <span class="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">Podcast in 60 Seconds</span>
+    </h1>
+    <p class="text-xl text-gray-400 mb-10 max-w-2xl mx-auto">
+      Paste an article, URL, or any text — AI generates a natural two-person conversation you can listen to or download.
+    </p>
+
+    <!-- Quick Try Input -->
+    <div class="max-w-2xl mx-auto">
+      <div class="bg-gray-900 rounded-2xl p-6 border border-gray-800">
+        <div class="flex gap-3 mb-4">
+          <button class="tab-btn active px-4 py-2 rounded-lg text-sm" data-tab="text">📝 Text</button>
+          <button class="tab-btn px-4 py-2 rounded-lg text-sm" data-tab="url">🔗 URL</button>
+        </div>
+        <div id="tab-text">
+          <textarea id="input-text" rows="4" placeholder="Paste your article or text here..."
+            class="w-full bg-gray-800 border border-gray-700 rounded-xl p-4 text-white placeholder-gray-500 resize-none focus:outline-none focus:border-purple-500"></textarea>
+        </div>
+        <div id="tab-url" class="hidden">
+          <input id="input-url" type="url" placeholder="https://example.com/article"
+            class="w-full bg-gray-800 border border-gray-700 rounded-xl p-4 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500">
+        </div>
+        <button onclick="startCreate()" class="w-full mt-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white py-3 rounded-xl font-semibold hover:opacity-90 transition">
+          Generate Podcast →
+        </button>
+      </div>
+      <p class="text-gray-500 text-sm mt-3">Free: 3 podcasts/month, up to 5 min each. No credit card required.</p>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="max-w-5xl mx-auto px-6 py-16">
+    <h2 class="text-3xl font-bold text-center mb-12">How It Works</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="text-center">
+        <div class="text-4xl mb-4">📝</div>
+        <h3 class="text-lg font-semibold mb-2">1. Paste Your Content</h3>
+        <p class="text-gray-400">Drop in any text, article URL, or document. We'll extract the key content.</p>
+      </div>
+      <div class="text-center">
+        <div class="text-4xl mb-4">🤖</div>
+        <h3 class="text-lg font-semibold mb-2">2. AI Generates Script</h3>
+        <p class="text-gray-400">Our AI creates a natural two-person conversation. Edit it if you want.</p>
+      </div>
+      <div class="text-center">
+        <div class="text-4xl mb-4">🎧</div>
+        <h3 class="text-lg font-semibold mb-2">3. Listen & Download</h3>
+        <p class="text-gray-400">Get a professional podcast episode in MP3. Share it anywhere.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="max-w-5xl mx-auto px-6 py-16">
+    <h2 class="text-3xl font-bold text-center mb-12">Why PodCraft?</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="bg-gray-900 rounded-xl p-6 border border-gray-800">
+        <h3 class="font-semibold mb-2">🎭 Natural Conversations</h3>
+        <p class="text-gray-400 text-sm">Not robotic reading — real dialogue with questions, reactions, and natural flow.</p>
+      </div>
+      <div class="bg-gray-900 rounded-xl p-6 border border-gray-800">
+        <h3 class="font-semibold mb-2">✏️ Editable Scripts</h3>
+        <p class="text-gray-400 text-sm">Unlike NotebookLM, you can edit the script before generating audio.</p>
+      </div>
+      <div class="bg-gray-900 rounded-xl p-6 border border-gray-800">
+        <h3 class="font-semibold mb-2">🎤 Multiple Voices</h3>
+        <p class="text-gray-400 text-sm">Choose from 6 AI voices for host and guest. Mix and match.</p>
+      </div>
+      <div class="bg-gray-900 rounded-xl p-6 border border-gray-800">
+        <h3 class="font-semibold mb-2">⚡ 60-Second Generation</h3>
+        <p class="text-gray-400 text-sm">From text to podcast in about a minute. No recording equipment needed.</p>
+      </div>
+      <div class="bg-gray-900 rounded-xl p-6 border border-gray-800">
+        <h3 class="font-semibold mb-2">🌍 Multi-Language</h3>
+        <p class="text-gray-400 text-sm">Generate podcasts in English, Chinese, and more languages.</p>
+      </div>
+      <div class="bg-gray-900 rounded-xl p-6 border border-gray-800">
+        <h3 class="font-semibold mb-2">📥 Download MP3</h3>
+        <p class="text-gray-400 text-sm">Download your podcast as MP3. Upload to Spotify, Apple Podcasts, anywhere.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="max-w-4xl mx-auto px-6 py-20 text-center">
+    <h2 class="text-3xl font-bold mb-4">Ready to Create Your First Podcast?</h2>
+    <p class="text-gray-400 mb-8">Free to start. No credit card required.</p>
+    <button onclick="loginWithGoogle()" class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-8 py-3 rounded-xl font-semibold hover:opacity-90 transition text-lg">
+      Get Started Free →
+    </button>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-gray-800 px-6 py-8">
+    <div class="max-w-6xl mx-auto flex items-center justify-between text-sm text-gray-500">
+      <span>© 2026 PodCraft. All rights reserved.</span>
+      <div class="flex gap-4">
+        <a href="/pricing.html" class="hover:text-white">Pricing</a>
+        <a href="#" class="hover:text-white">Privacy</a>
+        <a href="#" class="hover:text-white">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+  <script>
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active', 'bg-gray-700', 'text-white'));
+        btn.classList.add('active', 'bg-gray-700', 'text-white');
+        document.getElementById('tab-text').classList.toggle('hidden', btn.dataset.tab !== 'text');
+        document.getElementById('tab-url').classList.toggle('hidden', btn.dataset.tab !== 'url');
+      });
+    });
+    // Init active tab
+    document.querySelector('.tab-btn.active').classList.add('bg-gray-700', 'text-white');
+
+    // Auth check
+    if (isLoggedIn()) {
+      const user = getUser();
+      document.getElementById('auth-area').innerHTML = `
+        <a href="/dashboard.html" class="text-gray-400 hover:text-white text-sm">Dashboard</a>
+        <span class="text-sm text-gray-400">${user?.name || user?.email || ''}</span>
+      `;
+    }
+
+    function loginWithGoogle() {
+      window.location.href = '/api/auth/google';
+    }
+
+    function startCreate() {
+      if (!isLoggedIn()) return loginWithGoogle();
+      window.location.href = '/create.html';
+    }
+  </script>
+</body>
+</html>

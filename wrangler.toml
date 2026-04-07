@@ -1,0 +1,23 @@
+name = "podcraft"
+compatibility_date = "2024-09-23"
+pages_build_output_dir = "./static-site"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "podcraft-db"
+database_id = ""
+
+[[r2_buckets]]
+binding = "AUDIO_BUCKET"
+bucket_name = "podcraft-audio"
+
+[[kv_namespaces]]
+binding = "SESSION_KV"
+id = ""
+
+# [vars]
+# OPENAI_API_KEY = ""
+# GOOGLE_CLIENT_ID = ""
+# GOOGLE_CLIENT_SECRET = ""
+# JWT_SECRET = ""
+# SITE_URL = ""
